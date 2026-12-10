@@ -6,10 +6,17 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@scure/base": "^2.5.1",
+    "@scure/bip32": "^2.5.0",
+    "@scure/btc-signer": "^2.5.0",
     "astro": "^5.17.1",
     "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }
