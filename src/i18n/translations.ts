@@ -184,6 +184,7 @@ export const translations = {
       onchainError: "We couldn't check which addresses are free right now. Please try again in a moment.",
       onchainFallback: "Having trouble? Email us at {email}.",
       spLabel: "Silent Payments (private)",
+      spQrLabel: "Silent Payments address QR code",
       spNote: "One reusable address: every payment lands on a different output nobody can link. Your wallet must support Silent Payments.",
     },
     footer: {
@@ -438,6 +439,7 @@ export const translations = {
       onchainError: "No pudimos comprobar qué direcciones están libres. Vuelve a intentarlo en un momento.",
       onchainFallback: "¿Problemas? Escríbenos a {email}.",
       spLabel: "Silent Payments (privado)",
+      spQrLabel: "Código QR de la dirección Silent Payments",
       spNote: "Una sola dirección reutilizable: cada pago llega a una salida distinta que nadie puede vincular. Tu billetera debe soportar Silent Payments.",
     },
     footer: {
@@ -692,6 +694,7 @@ export const translations = {
       onchainError: "Non siamo riusciti a verificare quali indirizzi sono liberi. Riprova tra poco.",
       onchainFallback: "Problemi? Scrivici a {email}.",
       spLabel: "Silent Payments (privato)",
+      spQrLabel: "Codice QR dell'indirizzo Silent Payments",
       spNote: "Un unico indirizzo riutilizzabile: ogni pagamento arriva su un output diverso che nessuno può collegare. Il tuo wallet deve supportare Silent Payments.",
     },
     footer: {
@@ -946,6 +949,7 @@ export const translations = {
       onchainError: "Não conseguimos verificar quais endereços estão livres. Tente novamente em instantes.",
       onchainFallback: "Problemas? Escreva para {email}.",
       spLabel: "Silent Payments (privado)",
+      spQrLabel: "Código QR do endereço Silent Payments",
       spNote: "Um único endereço reutilizável: cada pagamento chega a uma saída diferente que ninguém consegue vincular. Sua carteira precisa suportar Silent Payments.",
     },
     footer: {
@@ -1200,6 +1204,7 @@ export const translations = {
       onchainError: "Impossible de vérifier quelles adresses sont libres pour le moment. Réessayez dans un instant.",
       onchainFallback: "Un problème ? Écrivez-nous à {email}.",
       spLabel: "Silent Payments (privé)",
+      spQrLabel: "QR code de l'adresse Silent Payments",
       spNote: "Une seule adresse réutilisable : chaque paiement arrive sur une sortie différente que personne ne peut relier. Votre portefeuille doit prendre en charge Silent Payments.",
     },
     footer: {
@@ -1454,6 +1459,7 @@ export const translations = {
       onchainError: "We konden nu niet controleren welke adressen vrij zijn. Probeer het zo meteen opnieuw.",
       onchainFallback: "Problemen? Mail ons op {email}.",
       spLabel: "Silent Payments (privé)",
+      spQrLabel: "QR-code van het Silent Payments-adres",
       spNote: "Eén herbruikbaar adres: elke betaling komt op een andere output terecht die niemand kan koppelen. Je wallet moet Silent Payments ondersteunen.",
     },
     footer: {
