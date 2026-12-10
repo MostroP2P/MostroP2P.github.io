@@ -257,7 +257,8 @@
 }
 
 .ln-invoice .ln-qr,
-.oc-address-view .ln-qr {
+.oc-address-view .ln-qr,
+.oc-sp .ln-qr {
   max-width: 320px;
 }
 

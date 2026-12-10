@@ -32,8 +32,11 @@ function dot(x: number, y: number): string {
 export interface StyledQrOptions {
   /** 'Alphanumeric' gives a smaller code for upper-cased payloads such as BOLT11 invoices */
   mode?: 'Byte' | 'Alphanumeric';
-  /** Q still leaves enough redundancy for the logo and suits long payloads */
-  errorCorrection?: 'Q' | 'H';
+  /**
+   * Q still leaves enough redundancy for the logo and suits long payloads;
+   * M gives the least dense code for long static payloads such as sp1 addresses.
+   */
+  errorCorrection?: 'M' | 'Q' | 'H';
 }
 
 /**
