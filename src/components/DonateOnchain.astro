@@ -1,5 +1,6 @@
 ---
 import { type Locale, t } from '../i18n/translations';
+import { buildStyledQr } from '../utils/lightningQr';
 
 interface Props {
   locale: Locale;
@@ -14,6 +15,12 @@ const messages = JSON.stringify({
   error: i.donate.onchainError,
 });
 const [fallbackBefore, fallbackAfter] = i.donate.onchainFallback.split('{email}');
+// The raw address (no URI scheme: BIP21 has no settled form for sp1). Upper
+// case is valid bech32 and fits the QR alphanumeric mode. Level M gives a
+// 37x37 code instead of 49x49 at H, easier to scan, and still covers the logo
+const spQr = silentPaymentAddress
+  ? buildStyledQr(silentPaymentAddress.toUpperCase(), { mode: 'Alphanumeric', errorCorrection: 'M' })
+  : undefined;
 ---
 
 <div class="oc-donation" data-xpub={xpub} data-messages={messages}>
@@ -49,6 +56,16 @@ const [fallbackBefore, fallbackAfter] = i.donate.onchainFallback.split('{email}'
   {silentPaymentAddress && (
     <div class="oc-sp">
       <span class="ln-label">{i.donate.spLabel}</span>
+      {spQr && (
+        <div class="ln-qr oc-sp-qr" role="img" aria-label={i.donate.spQrLabel}>
+          <svg viewBox={`0 0 ${spQr.size} ${spQr.size}`} aria-hidden="true">
+            <path d={spQr.dots} fill="#0E130C" />
+            <path d={spQr.eyesOuter} fill="#0E130C" fill-rule="evenodd" />
+            <path d={spQr.eyesInner} fill="#4A9A26" />
+            <image href="/images/mostro-logo.png" x={spQr.logo.x} y={spQr.logo.y} width={spQr.logo.width} height={spQr.logo.height} />
+          </svg>
+        </div>
+      )}
       <button type="button" class="ln-copy" data-copy={silentPaymentAddress} data-copied-label={i.donate.copied} data-manual-label={i.donate.copyManual}>
         <span class="ln-address">{silentPaymentAddress}</span>
         <span class="ln-copy-label">{i.donate.copy}</span>
