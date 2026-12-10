@@ -106,6 +106,9 @@
   font-size: 0.875rem;
   color: var(--text-primary);
   overflow-wrap: anywhere;
+  /* The mono font would draw '0x1' as '0×1': show addresses exactly as they are */
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
 }
 
 .ln-copy-label {
