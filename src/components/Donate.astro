@@ -2,6 +2,9 @@
 import { type Locale, t } from '../i18n/translations';
 import { buildStyledQr } from '../utils/lightningQr';
 import '../styles/donate.css';
+import DonateOnchain from './DonateOnchain.astro';
+import { DONATION_XPUB, SILENT_PAYMENT_ADDRESS } from '../config/donations';
+import { createAddressDeriver, isSilentPaymentAddress } from '../utils/onchainDonation';
 
 interface Props {
   locale: Locale;
@@ -11,6 +14,11 @@ const i = t(locale);
 
 const LN_ADDRESS = 'funding@pay.mostro.foundation';
 const ONCHAIN_EMAIL = 'funding@mostro.network';
+// Fail the build on a bad key rather than show donors a broken (or private!) one
+if (DONATION_XPUB) createAddressDeriver(DONATION_XPUB);
+if (SILENT_PAYMENT_ADDRESS && !isSilentPaymentAddress(SILENT_PAYMENT_ADDRESS)) {
+  throw new Error('SILENT_PAYMENT_ADDRESS is not a mainnet sp1 address');
+}
 const [lnUser, lnDomain] = LN_ADDRESS.split('@');
 const lightningUri = `lightning:${LN_ADDRESS}`;
 const LNURLP_URL = `https://${lnDomain}/.well-known/lnurlp/${lnUser}`;
@@ -111,9 +119,13 @@ const [foundationBefore, foundationAfter] = i.donate.foundationNote.split('{foun
           {foundationBefore}<a href="https://mostro.foundation" target="_blank" rel="noopener">Mostro Foundation</a>{foundationAfter}
         </p>
 
-        <p class="donate-onchain">
-          {onchainBefore}<a href={`mailto:${ONCHAIN_EMAIL}`}>{ONCHAIN_EMAIL}</a>{onchainAfter}
-        </p>
+        {DONATION_XPUB ? (
+          <DonateOnchain locale={locale} xpub={DONATION_XPUB} silentPaymentAddress={SILENT_PAYMENT_ADDRESS} email={ONCHAIN_EMAIL} />
+        ) : (
+          <p class="donate-onchain">
+            {onchainBefore}<a href={`mailto:${ONCHAIN_EMAIL}`}>{ONCHAIN_EMAIL}</a>{onchainAfter}
+          </p>
+        )}
       </div>
     </div>
   </div>

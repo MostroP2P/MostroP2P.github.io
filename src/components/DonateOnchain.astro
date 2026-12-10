@@ -1,0 +1,114 @@
+---
+import { type Locale, t } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+  xpub: string;
+  silentPaymentAddress: string;
+  email: string;
+}
+const { locale, xpub, silentPaymentAddress, email } = Astro.props;
+const i = t(locale);
+const messages = JSON.stringify({
+  searching: i.donate.onchainSearching,
+  error: i.donate.onchainError,
+});
+const [fallbackBefore, fallbackAfter] = i.donate.onchainFallback.split('{email}');
+---
+
+<div class="oc-donation" data-xpub={xpub} data-messages={messages}>
+  <span class="ln-label">{i.donate.onchainTitle}</span>
+  <p class="oc-intro">{i.donate.onchainIntro}</p>
+
+  <div class="oc-start">
+    <button type="button" class="btn btn-outline ln-submit oc-show">{i.donate.onchainShow}</button>
+    <p class="ln-error" role="alert"></p>
+  </div>
+
+  <div class="oc-address-view" hidden>
+    <a class="ln-qr oc-qr" aria-label={i.donate.onchainQrLabel}></a>
+    <button type="button" class="ln-copy" data-copy="" data-copied-label={i.donate.copied} data-manual-label={i.donate.copyManual}>
+      <span class="ln-address oc-address"></span>
+      <span class="ln-copy-label">{i.donate.copy}</span>
+    </button>
+    <span class="ln-copy-status" role="status"></span>
+    <a class="btn btn-primary ln-open oc-open">{i.donate.openWallet}</a>
+    <p class="oc-note">{i.donate.onchainSingleUse}</p>
+  </div>
+
+  <p class="oc-note oc-privacy">{i.donate.onchainPrivacy}</p>
+  <details class="oc-xpub">
+    <summary>{i.donate.onchainXpubLabel}</summary>
+    <button type="button" class="ln-copy" data-copy={xpub} data-copied-label={i.donate.copied} data-manual-label={i.donate.copyManual}>
+      <span class="ln-address">{xpub}</span>
+      <span class="ln-copy-label">{i.donate.copy}</span>
+    </button>
+    <span class="ln-copy-status" role="status"></span>
+  </details>
+
+  {silentPaymentAddress && (
+    <div class="oc-sp">
+      <span class="ln-label">{i.donate.spLabel}</span>
+      <button type="button" class="ln-copy" data-copy={silentPaymentAddress} data-copied-label={i.donate.copied} data-manual-label={i.donate.copyManual}>
+        <span class="ln-address">{silentPaymentAddress}</span>
+        <span class="ln-copy-label">{i.donate.copy}</span>
+      </button>
+      <span class="ln-copy-status" role="status"></span>
+      <p class="oc-note">{i.donate.spNote}</p>
+    </div>
+  )}
+
+  <p class="oc-fallback">
+    {fallbackBefore}<a href={`mailto:${email}`}>{email}</a>{fallbackAfter}
+  </p>
+</div>
+
+<script>
+  import { buildStyledQr, styledQrSvg } from '../utils/lightningQr';
+
+  function setupOnchain(root: HTMLElement) {
+    const messages = JSON.parse(root.dataset.messages ?? '{}');
+    const start = root.querySelector('.oc-start') as HTMLDivElement;
+    const button = start.querySelector('.oc-show') as HTMLButtonElement;
+    const error = start.querySelector('.ln-error') as HTMLParagraphElement;
+    const view = root.querySelector('.oc-address-view') as HTMLDivElement;
+    const label = button.textContent;
+
+    const showAddress = (address: string, uri: string) => {
+      const qrLink = view.querySelector('.oc-qr') as HTMLAnchorElement;
+      // Upper case fits the QR alphanumeric mode: a smaller, easier to scan code
+      qrLink.innerHTML = styledQrSvg(buildStyledQr(uri.toUpperCase(), { mode: 'Alphanumeric' }));
+      qrLink.href = uri;
+      (view.querySelector('.oc-open') as HTMLAnchorElement).href = uri;
+      (view.querySelector('.ln-copy') as HTMLButtonElement).dataset.copy = address;
+      (view.querySelector('.oc-address') as HTMLSpanElement).textContent = address;
+      start.hidden = true;
+      view.hidden = false;
+    };
+
+    button.addEventListener('click', async () => {
+      error.textContent = '';
+      button.disabled = true;
+      button.textContent = messages.searching;
+      try {
+        // Loaded on demand: visitors who don't donate on-chain never download it
+        const { addressTxCount, bip21, createAddressDeriver, findUnusedAddress } =
+          await import('../utils/onchainDonation');
+        const { address } = await findUnusedAddress({
+          derive: createAddressDeriver(root.dataset.xpub ?? ''),
+          txCount: addressTxCount,
+        });
+        showAddress(address, bip21(address));
+      } catch {
+        error.textContent = messages.error;
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll<HTMLElement>('.oc-donation').forEach(setupOnchain);
+  });
+</script>

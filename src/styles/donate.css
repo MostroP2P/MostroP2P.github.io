@@ -106,6 +106,9 @@
   font-size: 0.875rem;
   color: var(--text-primary);
   overflow-wrap: anywhere;
+  /* The mono font would draw '0x1' as '0×1': show addresses exactly as they are */
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
 }
 
 .ln-copy-label {
@@ -131,7 +134,8 @@
   justify-content: center;
 }
 
-.ln-amount {
+.ln-amount,
+.oc-donation {
   margin-top: 32px;
   padding-top: 24px;
   border-top: 1px solid var(--border);
@@ -139,14 +143,19 @@
 
 .ln-amount-form,
 .ln-invoice,
-.ln-paid {
+.ln-paid,
+.oc-donation,
+.oc-start,
+.oc-address-view,
+.oc-sp {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
 }
 
-.ln-amount [hidden] {
+.ln-amount [hidden],
+.oc-donation [hidden] {
   display: none;
 }
 
@@ -247,7 +256,8 @@
   font-size: 0.9rem;
 }
 
-.ln-invoice .ln-qr {
+.ln-invoice .ln-qr,
+.oc-address-view .ln-qr {
   max-width: 320px;
 }
 
@@ -311,4 +321,41 @@
   .ln-qr {
     max-width: 240px;
   }
+}
+
+/* On-chain donations (DonateOnchain.astro) */
+.oc-start,
+.oc-address-view,
+.oc-sp {
+  width: 100%;
+}
+
+.oc-intro,
+.oc-note,
+.oc-fallback {
+  max-width: 420px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.oc-sp {
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.oc-xpub {
+  width: 100%;
+  max-width: 360px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.oc-xpub summary {
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.oc-fallback a {
+  overflow-wrap: anywhere;
 }
