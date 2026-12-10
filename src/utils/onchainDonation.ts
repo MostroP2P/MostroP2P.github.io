@@ -66,14 +66,21 @@ export async function findUnusedAddress({
   const isUsed = async (index: number) => (await txCount(derive(index))) > 0;
   const result = (index: number) => ({ index, address: derive(index) });
 
+  const exhausted = () => new Error(`No unused address in the first ${maxScan}`);
   if (!(await isUsed(0))) return result(0);
-  // Invariant: `used` has history, `free` has none
+  // Invariant: `used` has history, `free` has none; every probe stays below maxScan
   let used = 0;
   let free = 1;
-  while (await isUsed(free)) {
-    used = free;
-    free *= 2;
-    if (free >= maxScan) throw new Error(`No unused address in the first ${maxScan}`);
+  for (;;) {
+    // Past the last power of two, probe the last allowed index before giving up
+    const probe = Math.min(free, maxScan - 1);
+    if (probe <= used) throw exhausted();
+    if (!(await isUsed(probe))) {
+      free = probe;
+      break;
+    }
+    used = probe;
+    free = probe * 2;
   }
   while (free - used > 1) {
     const mid = Math.floor((used + free) / 2);

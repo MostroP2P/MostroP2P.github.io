@@ -87,6 +87,28 @@ describe('findUnusedAddress', () => {
     expect(index === 0 || used.has(index - 1)).toBe(true);
   });
 
+  test('checks the last allowed index before giving up (first free beyond the last power of two)', async () => {
+    await expect(findUnusedAddress({ derive: i => `a${i}`, txCount: usedBelow(9), maxScan: 10 })).resolves.toEqual({
+      index: 9,
+      address: 'a9',
+    });
+  });
+
+  test('never looks up an index at or beyond the limit', async () => {
+    const txCount = vi.fn(usedBelow(1_000_000));
+
+    await expect(findUnusedAddress({ derive: i => `a${i}`, txCount, maxScan: 10 })).rejects.toThrow();
+    const indexes = txCount.mock.calls.map(([address]) => Number(address.slice(1)));
+    expect(Math.max(...indexes)).toBeLessThan(10);
+  });
+
+  test.each([1, 2, 3])('handles a tiny limit of %d', async maxScan => {
+    await expect(
+      findUnusedAddress({ derive: i => `a${i}`, txCount: usedBelow(maxScan - 1), maxScan }),
+    ).resolves.toMatchObject({ index: maxScan - 1 });
+    await expect(findUnusedAddress({ derive: i => `a${i}`, txCount: usedBelow(maxScan), maxScan })).rejects.toThrow();
+  });
+
   test('gives up when every address up to the limit was used', async () => {
     await expect(findUnusedAddress({ derive: i => `a${i}`, txCount: async () => 1, maxScan: 10 })).rejects.toThrow();
   });
