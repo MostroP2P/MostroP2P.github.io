@@ -1,6 +1,7 @@
 ---
 import { type Locale, t } from '../i18n/translations';
 import AppDownload from './AppDownload.astro';
+import { WEB_APP_URL } from '../config/app';
 
 interface Props { 
   locale: Locale; 
@@ -33,7 +34,7 @@ const i = t(locale);
       <p class="hero-desc">{i.hero.desc}</p>
       
       <div class="hero-actions">
-        <a href="#get-started" class="btn btn-primary">{i.hero.ctaPrimary}</a>
+        <a href={WEB_APP_URL} target="_blank" rel="noopener" class="btn btn-primary">{i.hero.ctaPrimary}</a>
         <a href="#how-it-works" class="btn btn-outline">{i.hero.ctaSecondary}</a>
         <a href="#run" class="btn btn-game">
           <span class="game-sprite" aria-hidden="true"></span>
