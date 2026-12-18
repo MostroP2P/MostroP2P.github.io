@@ -331,7 +331,10 @@ const i = t(locale);
 
   .nav-mobile.show {
     opacity: 1;
-    max-height: 480px;
+    /* Capped to the space under the fixed header so short (landscape)
+       screens can scroll to the last link. */
+    max-height: min(480px, calc(100dvh - 80px));
+    overflow-y: auto;
   }
 
   .nav-mobile a {
