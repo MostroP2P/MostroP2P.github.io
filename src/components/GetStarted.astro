@@ -1,6 +1,7 @@
 ---
 import { type Locale, t } from '../i18n/translations';
 import AppDownload from './AppDownload.astro';
+import { WEB_APP_URL } from '../config/app';
 
 interface Props { 
   locale: Locale; 
@@ -9,6 +10,12 @@ const { locale } = Astro.props;
 const i = t(locale);
 
 const options = [
+  {
+    title: i.getStarted.web,
+    desc: i.getStarted.webDesc,
+    link: WEB_APP_URL,
+    icon: "🌐"
+  },
   {
     title: i.getStarted.cli,
     desc: i.getStarted.cliDesc,
@@ -102,7 +109,8 @@ const options = [
 
   .get-started-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    /* 200px fits all five cards on one row inside the 1200px container. */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 24px;
     margin-top: 24px;
   }
@@ -136,6 +144,9 @@ const options = [
   }
 
   .get-started-card p {
+    /* Long compound words (nl, "handelsgemeenschappen") fit narrow cards. */
+    hyphens: auto;
+    overflow-wrap: break-word;
     color: var(--text-secondary);
     line-height: 1.7;
     font-size: 0.95rem;

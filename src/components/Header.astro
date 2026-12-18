@@ -1,5 +1,6 @@
 ---
 import { type Locale, t, getLocalePath, getOtherLocales, getLocaleLabel } from '../i18n/translations';
+import { WEB_APP_URL } from '../config/app';
 
 interface Props { 
   locale: Locale; 
@@ -25,6 +26,7 @@ const i = t(locale);
         <a href="#faq">{i.nav.faq}</a>
         <a href="#get-started">{i.nav.getStarted}</a>
         <a href="#donate" class="donate-link">{i.nav.donate}</a>
+        <a href={WEB_APP_URL} target="_blank" rel="noopener" class="app-link">{i.nav.openApp}</a>
       </nav>
 
       <!-- Language Switcher -->
@@ -57,6 +59,7 @@ const i = t(locale);
       <a href="#faq">{i.nav.faq}</a>
       <a href="#get-started">{i.nav.getStarted}</a>
       <a href="#donate">{i.nav.donate}</a>
+      <a href={WEB_APP_URL} target="_blank" rel="noopener" class="app-link-mobile">{i.nav.openApp}</a>
     </nav>
   </div>
 </header>
@@ -155,7 +158,19 @@ const i = t(locale);
   .nav-desktop a {
     color: var(--text-secondary);
     font-weight: 500;
+    white-space: nowrap;
     transition: color 0.2s;
+  }
+
+  /* Seven items in the longest locales (fr) overflow with the wide gap. */
+  @media (max-width: 1280px) {
+    .nav-desktop {
+      gap: 16px;
+    }
+
+    .nav-desktop a {
+      font-size: 0.9rem;
+    }
   }
 
   .nav-desktop a:hover {
@@ -174,6 +189,26 @@ const i = t(locale);
   .donate-link:hover {
     background: var(--accent-dark);
     transform: translateY(-2px);
+  }
+
+  /* Outlined so it sits beside the filled Donate button without competing. */
+  .app-link {
+    border: 1px solid var(--accent);
+    color: var(--accent) !important;
+    padding: 7px 15px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .app-link:hover {
+    background: rgba(140, 198, 63, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .nav-mobile .app-link-mobile {
+    color: var(--accent);
+    font-weight: 600;
   }
 
   /* Language Switcher */
@@ -296,7 +331,7 @@ const i = t(locale);
 
   .nav-mobile.show {
     opacity: 1;
-    max-height: 400px;
+    max-height: 480px;
   }
 
   .nav-mobile a {
