@@ -128,7 +128,7 @@ export const translations = {
     },
     download: {
       title: "Mostro App",
-      desc: "The official Mostro client for Android, Windows, macOS and Linux. Install it from Zapstore or download the latest release from GitHub.",
+      desc: "The official Mostro client for Android, Windows and Linux. Install it from Zapstore or download the latest release from GitHub.",
       zapstoreAlt: "Get it on Zapstore",
       githubLabel: "Or download it from GitHub",
       hint: "Download the latest release",
@@ -386,7 +386,7 @@ export const translations = {
     },
     download: {
       title: "App de Mostro",
-      desc: "El cliente oficial de Mostro para Android, Windows, macOS y Linux. Instálalo desde Zapstore o descarga la última versión desde GitHub.",
+      desc: "El cliente oficial de Mostro para Android, Windows y Linux. Instálalo desde Zapstore o descarga la última versión desde GitHub.",
       zapstoreAlt: "Disponible en Zapstore",
       githubLabel: "O descárgala desde GitHub",
       hint: "Descarga la última versión",
@@ -644,7 +644,7 @@ export const translations = {
     },
     download: {
       title: "App Mostro",
-      desc: "Il client ufficiale di Mostro per Android, Windows, macOS e Linux. Installalo da Zapstore o scarica l'ultima versione da GitHub.",
+      desc: "Il client ufficiale di Mostro per Android, Windows e Linux. Installalo da Zapstore o scarica l'ultima versione da GitHub.",
       zapstoreAlt: "Disponibile su Zapstore",
       githubLabel: "Oppure scaricala da GitHub",
       hint: "Scarica l'ultima versione",
@@ -902,7 +902,7 @@ export const translations = {
     },
     download: {
       title: "App Mostro",
-      desc: "O cliente oficial do Mostro para Android, Windows, macOS e Linux. Instale pelo Zapstore ou baixe a versão mais recente no GitHub.",
+      desc: "O cliente oficial do Mostro para Android, Windows e Linux. Instale pelo Zapstore ou baixe a versão mais recente no GitHub.",
       zapstoreAlt: "Disponível no Zapstore",
       githubLabel: "Ou baixe pelo GitHub",
       hint: "Baixe a versão mais recente",
@@ -1160,7 +1160,7 @@ export const translations = {
     },
     download: {
       title: "Application Mostro",
-      desc: "Le client officiel de Mostro pour Android, Windows, macOS et Linux. Installez-le depuis Zapstore ou téléchargez la dernière version sur GitHub.",
+      desc: "Le client officiel de Mostro pour Android, Windows et Linux. Installez-le depuis Zapstore ou téléchargez la dernière version sur GitHub.",
       zapstoreAlt: "Disponible sur Zapstore",
       githubLabel: "Ou téléchargez-la sur GitHub",
       hint: "Téléchargez la dernière version",
@@ -1418,7 +1418,7 @@ export const translations = {
     },
     download: {
       title: "Mostro-app",
-      desc: "De officiële Mostro-client voor Android, Windows, macOS en Linux. Installeer hem via Zapstore of download de nieuwste versie via GitHub.",
+      desc: "De officiële Mostro-client voor Android, Windows en Linux. Installeer hem via Zapstore of download de nieuwste versie via GitHub.",
       zapstoreAlt: "Download via Zapstore",
       githubLabel: "Of download de app via GitHub",
       hint: "Download de nieuwste versie",
